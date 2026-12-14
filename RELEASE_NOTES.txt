@@ -1,0 +1,33 @@
+CAMPUS CONNECT — PREMIUM SHOWCASE UI RELEASE
+
+This is an enhancement of the supplied Django project, not a replacement application.
+Backend models, migrations, URL patterns, authentication, permissions, and approval workflows
+were retained. No schema migration is required for these UI changes.
+
+Visual work:
+- Premium indigo/violet/teal visual system with atmospheric page backgrounds.
+- Refined sidebar, headers, cards, metrics, forms, tables, status pills, and responsive layouts.
+- Subtle animated authentication background with prefers-reduced-motion support.
+- Improved event search and no-results feedback.
+- Live status charts on Society Member, HOD, and E-Wing dashboards.
+- Charts use database-derived approved/pending/rejected totals; no synthetic chart values.
+
+External assets:
+- Chart.js CDN is used for charts.
+- Google Fonts CDN is used for DM Sans and Manrope.
+- If offline, the app still functions; chart widgets and external fonts may fall back.
+
+Verification performed in the preparation environment:
+- Python source compilation: passed (39 .py files).
+- Django system check: not run successfully because Django is not installed in this environment.
+- Django tests and browser visual testing: not run here.
+- No claim is made that runtime or browser tests passed.
+
+Before submission, install requirements and run:
+  py -m venv env
+  .\env\Scripts\Activate.ps1
+  py -m pip install -r requirements.txt
+  py manage.py migrate
+  py manage.py check
+  py manage.py test
+  py manage.py runserver
