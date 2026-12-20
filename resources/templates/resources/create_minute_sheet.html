@@ -1,1 +1,4 @@
-{% extends 'events/home.html' %}{% block content %}<header class="topbar"><div><div class="page-kicker">Workspace</div><h1>Minute Sheet</h1></div></header><div class="form-card"><p class="muted">Event: <strong>{{ event.event_name }}</strong>. You can submit multiple separate Minute Sheets for this approved event.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Send to E-Wing</button></form></div>{% endblock %}
+{% extends 'events/home.html' %}{% block title %}New Minute Sheet · Campus Connect{% endblock %}{% block content %}
+<header class="topbar"><div><div class="page-kicker">{{ event.event_name }}</div><h1>Minute Sheet</h1><p>Request facilities or a budget from E-Wing for this approved event.</p></div></header>
+<section class="form-card"><p class="muted">You can submit more than one separate Minute Sheet for this event.</p><form method="post">{% csrf_token %}{{ form.as_p }}<div class="btn-row"><button type="submit">Send to E-Wing</button><a class="btn secondary" href="{% url 'event_detail' event.pk %}">Cancel</a></div></form></section>
+{% endblock %}

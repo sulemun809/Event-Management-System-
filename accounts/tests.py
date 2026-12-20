@@ -129,6 +129,16 @@ class ApprovalWorkflowTests(TestCase):
         self.assertEqual(created.role, SocietyMember.Role.SOCIETY_MEMBER)
         self.assertEqual(created.department, self.department)
 
+    def test_signup_and_profile_pages_render_the_shared_portal_styles(self):
+        signup_response = self.client.get(reverse("signup"))
+        self.assertEqual(signup_response.status_code, 200)
+        self.assertContains(signup_response, "portal.css")
+
+        self.client.login(username="organizer", password="Test-pass-123")
+        profile_response = self.client.get(reverse("profile"))
+        self.assertEqual(profile_response.status_code, 200)
+        self.assertContains(profile_response, "portal.css")
+
     def test_overlapping_venue_proposal_is_rejected(self):
         Event.objects.create(
             event_name="Existing Reservation", description="Already reserved",

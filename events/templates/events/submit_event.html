@@ -1,1 +1,4 @@
-{% extends 'events/home.html' %}{% block content %}<header class="topbar"><div><div class="page-kicker">Workspace</div><h1>Submit an Event Proposal</h1></div></header><div class="form-card"><p class="muted">Your proposal will be sent to your department's HOD. It will not become an approved event until the HOD approves it.</p><form method="post">{% csrf_token %}{{ form.as_p }}<div class="btn-row"><button type="submit">Submit proposal</button><a class="btn secondary" href="{% url 'my_events' %}">Cancel</a></div></form></div>{% endblock %}
+{% extends 'events/home.html' %}{% block title %}Submit proposal · Campus Connect{% endblock %}{% block content %}
+<header class="topbar"><div><div class="page-kicker">Society workspace</div><h1>Event proposal</h1><p>Submit an event plan for your department HOD to review.</p></div></header>
+<section class="form-card"><p class="muted">Your proposal remains pending until the HOD records a decision.</p><form method="post">{% csrf_token %}{{ form.as_p }}<div class="btn-row"><button type="submit">Submit proposal</button><a class="btn secondary" href="{% url 'my_events' %}">Cancel</a></div></form></section>
+{% endblock %}

@@ -1,7 +1,9 @@
 from datetime import time, timedelta
 from decimal import Decimal
+import os
 
-from django.core.management.base import BaseCommand
+from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 
 from accounts.models import Department, EwingMember, HOD, SocietyMember
@@ -13,7 +15,11 @@ class Command(BaseCommand):
     help = "Create local demonstration accounts, departments, venues, and sample workflow records."
 
     def handle(self, *args, **options):
-        password = "DemoPass123!"
+        if not settings.DEBUG:
+            raise CommandError("seed_demo is available only when DJANGO_DEBUG is enabled.")
+        password = os.environ.get("DEMO_PASSWORD", "").strip()
+        if not password:
+            raise CommandError("Set DEMO_PASSWORD to a local-only value before running seed_demo.")
         departments_data = [
             ("Electrical Engineering", "hod_ee", "HOD - Electrical Engineering"),
             ("Information Security", "hod_is", "HOD - Information Security"),
@@ -25,12 +31,10 @@ class Command(BaseCommand):
                 username=username,
                 defaults={"first_name": full_name, "role": SocietyMember.Role.HOD, "is_active": True},
             )
-            if created:
-                user.set_password(password)
-                user.save()
-            else:
+            if not created:
                 user.role = SocietyMember.Role.HOD
-                user.save(update_fields=["role"])
+            user.set_password(password)
+            user.save()
             hod, _ = HOD.objects.get_or_create(user=user, defaults={"name": full_name})
             department, _ = Department.objects.get_or_create(name=department_name, defaults={"hod": hod})
             departments[department_name] = department
@@ -39,12 +43,10 @@ class Command(BaseCommand):
             username="ewing_demo",
             defaults={"first_name": "E-Wing", "last_name": "Reviewer", "role": SocietyMember.Role.EWING},
         )
-        if created:
-            ewing_user.set_password(password)
-            ewing_user.save()
-        else:
+        if not created:
             ewing_user.role = SocietyMember.Role.EWING
-            ewing_user.save(update_fields=["role"])
+        ewing_user.set_password(password)
+        ewing_user.save()
         EwingMember.objects.get_or_create(user=ewing_user, defaults={"display_name": "E-Wing Reviewer"})
 
         members = {}
@@ -58,13 +60,11 @@ class Command(BaseCommand):
                     "department": departments[department_name],
                 },
             )
-            if created:
-                member.set_password(password)
-                member.save()
-            else:
+            if not created:
                 member.role = SocietyMember.Role.SOCIETY_MEMBER
                 member.department = departments[department_name]
-                member.save(update_fields=["role", "department"])
+            member.set_password(password)
+            member.save()
             members[suffix] = member
 
         venues_data = [
@@ -122,7 +122,7 @@ class Command(BaseCommand):
         )
 
         self.stdout.write(self.style.SUCCESS("Demo data is ready."))
-        self.stdout.write("Demo password for newly created accounts: DemoPass123!")
+        self.stdout.write("The configured DEMO_PASSWORD was applied to demo accounts.")
         self.stdout.write("Society Members: member_ee, member_is, member_se")
         self.stdout.write("HOD accounts: hod_ee, hod_is, hod_se")
         self.stdout.write("E-Wing account: ewing_demo")

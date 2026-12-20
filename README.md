@@ -36,12 +36,16 @@ Open `http://127.0.0.1:8000/`. The home page requires login; login and signup ar
 After migrations, run:
 
 ```powershell
+$secure = Read-Host "Local demo password" -AsSecureString
+$env:DEMO_PASSWORD = [System.Net.NetworkCredential]::new("", $secure).Password
 python manage.py seed_demo
+Remove-Item Env:DEMO_PASSWORD
+Remove-Variable secure
 ```
 
-The command is safe to run more than once. It creates the three departments (Electrical Engineering, Information Security, Software Engineering), their HOD accounts/profiles, one E-Wing account/profile, Society Member demo accounts, venues, a pending event proposal, an approved event, and a pending Minute Sheet.
+The command is for local development only and refuses to run when `DJANGO_DEBUG=0`. It requires a locally supplied `DEMO_PASSWORD`, applies that password to the demo accounts, and creates the three departments (Electrical Engineering, Information Security, Software Engineering), their HOD accounts/profiles, one E-Wing account/profile, Society Member demo accounts, venues, a pending event proposal, an approved event, and a pending Minute Sheet.
 
-For newly created demo accounts, the password is `DemoPass123!`:
+The demo usernames are:
 
 | Role | Username(s) | Dashboard |
 |---|---|---|
@@ -50,7 +54,7 @@ For newly created demo accounts, the password is `DemoPass123!`:
 | E-Wing Member | `ewing_demo` | `/resources/ewing/` |
 | System Admin | Create separately with `createsuperuser` | `/admin/` |
 
-If you run the seed command after changing a demo account's password, it does not reset that password. These demo credentials are for local development only; do not use them in a deployed system.
+Running the seed command again resets the demo account passwords to the supplied local `DEMO_PASSWORD`. Never use the command in a deployed system.
 
 For real setup without demo data, create user accounts with the appropriate role in Django Admin, create the matching HOD/E-Wing profile, assign each HOD profile to its Department, and create venues. Public signup is restricted to Society Members and requires a department.
 

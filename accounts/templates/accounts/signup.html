@@ -1,1 +1,8 @@
-{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Create account · University Events</title><link rel="stylesheet" href="{% static 'css/portal.css' %}"></head><body><div class="auth-wrap"><section class="auth-card"><div class="auth-brand">University Events · Campus Portal</div><h1>Create your account</h1><p class="muted">Join the university event community. HOD and E-Wing accounts are provisioned by an administrator.</p>{% include 'includes/messages.html' %}<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit" style="width:100%">Create account →</button></form><p class="muted" style="margin-top:18px;font-size:13px">Already registered? <a href="{% url 'login' %}">Sign in</a></p></section></div></body></html>
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create account · Campus Connect</title><link rel="stylesheet" href="{% static 'css/portal.css' %}"></head>
+<body><main class="auth-wrap"><section class="auth-card">
+  <div class="auth-brand">Campus Connect</div><h1>Create an account</h1><p class="muted">Register as a Society Member. HOD and E-Wing accounts are managed by an administrator.</p>
+  {% include 'includes/messages.html' %}
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Create account</button></form>
+  <p class="muted">Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+</section></main><script src="{% static 'js/portal.js' %}" defer></script></body></html>

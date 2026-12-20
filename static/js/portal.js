@@ -62,23 +62,23 @@ document.addEventListener('DOMContentLoaded', () => {
           labels: ['Approved', 'Pending', 'Rejected'],
           datasets: [{
             data: values,
-            backgroundColor: ['#20b89a', '#e8a94d', '#ed788b'],
+            backgroundColor: ['#315e48', '#b48a3b', '#a75a54'],
             borderColor: '#ffffff',
-            borderWidth: 5,
-            hoverOffset: 8,
-            borderRadius: 5
+            borderWidth: 2,
+            hoverOffset: 4,
+            borderRadius: 2
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: '70%',
+          cutout: '66%',
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#17213d',
-              padding: 12,
-              cornerRadius: 10,
+              backgroundColor: '#252b26',
+              padding: 10,
+              cornerRadius: 6,
               displayColors: true,
               callbacks: { label: context => ` ${context.label}: ${context.formattedValue}` }
             }

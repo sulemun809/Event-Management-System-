@@ -13,9 +13,12 @@ media/
 
 # Secrets and environment files
 .env
+.env.*
+!.env.example
 
 # Collected static files
 staticfiles/
+.vercel/
 
 # IDE / OS
 .idea/
